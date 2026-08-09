@@ -1,0 +1,2623 @@
+<Definitions>
+	<!-- SpawnPoint -->
+	<ActorDefinition name="SpawnPoint" />
+	<!-- Marine -->
+	<ActorDefinition name="Marine" faction="Marine" health="100" canBePossessed="true" corpseLifetime="2.0" visible="true">
+		<Collision radius="0.25" height="0.6" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="0.35f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.5" cameraFOV="60.0f"/>
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="WorldUpFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" spriteSheet="Data/Images/Actor_Marine_7x9.png" cellCount="7,9">
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<Direction vector="-1,0,0">
+					<Animation startFrame="0" endFrame="0"/>
+				</Direction>
+				<Direction vector="-1,-1,0">
+					<Animation startFrame="7" endFrame="7"/>
+				</Direction>
+				<Direction vector="0,-1,0">
+					<Animation startFrame="14" endFrame="14"/>
+				</Direction>
+				<Direction vector="1,-1,0">
+					<Animation startFrame="21" endFrame="21"/>
+				</Direction>
+				<Direction vector="1,0,0">
+					<Animation startFrame="28" endFrame="28"/>
+				</Direction>
+				<Direction vector="1,1,0">
+					<Animation startFrame="35" endFrame="35"/>
+				</Direction>
+				<Direction vector="0,1,0">
+					<Animation startFrame="42" endFrame="42"/>
+				</Direction>
+				<Direction vector="-1,1,0">
+					<Animation startFrame="49" endFrame="49"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<Direction vector="-1,0,0">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<Direction vector="-1,-1,0">
+					<Animation startFrame="7" endFrame="10"/>
+				</Direction>
+				<Direction vector="0,-1,0">
+					<Animation startFrame="14" endFrame="17"/>
+				</Direction>
+				<Direction vector="1,-1,0">
+					<Animation startFrame="21" endFrame="24"/>
+				</Direction>
+				<Direction vector="1,0,0">
+					<Animation startFrame="28" endFrame="31"/>
+				</Direction>
+				<Direction vector="1,1,0">
+					<Animation startFrame="35" endFrame="38"/>
+				</Direction>
+				<Direction vector="0,1,0">
+					<Animation startFrame="42" endFrame="45"/>
+				</Direction>
+				<Direction vector="-1,1,0">
+					<Animation startFrame="49" endFrame="52"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.1" playbackMode="Once">
+				<Direction vector="-1,0,0">
+					<Animation startFrame="4" endFrame="5"/>
+				</Direction>
+				<Direction vector="-1,-1,0">
+					<Animation startFrame="11" endFrame="12"/>
+				</Direction>
+				<Direction vector="0,-1,0">
+					<Animation startFrame="18" endFrame="19"/>
+				</Direction>
+				<Direction vector="1,-1,0">
+					<Animation startFrame="25" endFrame="26"/>
+				</Direction>
+				<Direction vector="1,0,0">
+					<Animation startFrame="32" endFrame="33"/>
+				</Direction>
+				<Direction vector="1,1,0">
+					<Animation startFrame="39" endFrame="40"/>
+				</Direction>
+				<Direction vector="0,1,0">
+					<Animation startFrame="46" endFrame="47"/>
+				</Direction>
+				<Direction vector="-1,1,0">
+					<Animation startFrame="53" endFrame="54"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.75" playbackMode="Once">
+				<Direction vector="-1,0,0">
+					<Animation startFrame="6" endFrame="6"/>
+				</Direction>
+				<Direction vector="-1,-1,0">
+					<Animation startFrame="13" endFrame="13"/>
+				</Direction>
+				<Direction vector="0,-1,0">
+					<Animation startFrame="20" endFrame="20"/>
+				</Direction>
+				<Direction vector="1,-1,0">
+					<Animation startFrame="27" endFrame="27"/>
+				</Direction>
+				<Direction vector="1,0,0">
+					<Animation startFrame="34" endFrame="34"/>
+				</Direction>
+				<Direction vector="1,1,0">
+					<Animation startFrame="41" endFrame="41"/>
+				</Direction>
+				<Direction vector="0,1,0">
+					<Animation startFrame="48" endFrame="48"/>
+				</Direction>
+				<Direction vector="-1,1,0">
+					<Animation startFrame="55" endFrame="55"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<Direction vector="1,0,0">
+					<Animation startFrame="56" endFrame="62"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Sounds>
+			<Sound sound="Hurt" name="Data/Audio/PlayerHurt.wav"/>
+			<Sound sound="Death" name="Data/Audio/PlayerDeath1.wav"/>
+		</Sounds>
+		<Inventory>
+			<Weapon name="Pistol" />
+			<Weapon name="PlasmaRifle" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- Demon -->
+	<ActorDefinition name="Demon" faction="Demon" health="160" canBePossessed="true" corpseLifetime="1.0" visible="true">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="0.35f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0"/>
+		<Visuals size="2.1,2.1" pivot="0.5,0.0" billboardType="WorldUpFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" spriteSheet="Data/Images/Actor_Pinky_8x9.png" cellCount="8,9">
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<Direction vector="-1,0,0">
+					<Animation startFrame="0" endFrame="0"/>
+				</Direction>
+				<Direction vector="-1,-1,0">
+					<Animation startFrame="8" endFrame="8"/>
+				</Direction>
+				<Direction vector="0,-1,0">
+					<Animation startFrame="16" endFrame="16"/>
+				</Direction>
+				<Direction vector="1,-1,0">
+					<Animation startFrame="24" endFrame="24"/>
+				</Direction>
+				<Direction vector="1,0,0">
+					<Animation startFrame="32" endFrame="32"/>
+				</Direction>
+				<Direction vector="1,1,0">
+					<Animation startFrame="40" endFrame="40"/>
+				</Direction>
+				<Direction vector="0,1,0">
+					<Animation startFrame="48" endFrame="48"/>
+				</Direction>
+				<Direction vector="-1,1,0">
+					<Animation startFrame="56" endFrame="56"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<Direction vector="-1,0,0">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<Direction vector="-1,-1,0">
+					<Animation startFrame="8" endFrame="11"/>
+				</Direction>
+				<Direction vector="0,-1,0">
+					<Animation startFrame="16" endFrame="19"/>
+				</Direction>
+				<Direction vector="1,-1,0">
+					<Animation startFrame="24" endFrame="27"/>
+				</Direction>
+				<Direction vector="1,0,0">
+					<Animation startFrame="32" endFrame="35"/>
+				</Direction>
+				<Direction vector="1,1,0">
+					<Animation startFrame="40" endFrame="43"/>
+				</Direction>
+				<Direction vector="0,1,0">
+					<Animation startFrame="48" endFrame="51"/>
+				</Direction>
+				<Direction vector="-1,1,0">
+					<Animation startFrame="56" endFrame="59"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once">
+				<Direction vector="-1,0,0">
+					<Animation startFrame="4" endFrame="6"/>
+				</Direction>
+				<Direction vector="-1,-1,0">
+					<Animation startFrame="12" endFrame="14"/>
+				</Direction>
+				<Direction vector="0,-1,0">
+					<Animation startFrame="20" endFrame="22"/>
+				</Direction>
+				<Direction vector="1,-1,0">
+					<Animation startFrame="28" endFrame="30"/>
+				</Direction>
+				<Direction vector="1,0,0">
+					<Animation startFrame="36" endFrame="38"/>
+				</Direction>
+				<Direction vector="1,1,0">
+					<Animation startFrame="44" endFrame="46"/>
+				</Direction>
+				<Direction vector="0,1,0">
+					<Animation startFrame="52" endFrame="54"/>
+				</Direction>
+				<Direction vector="-1,1,0">
+					<Animation startFrame="60" endFrame="62"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.75" playbackMode="Once">
+				<Direction vector="-1,0,0">
+					<Animation startFrame="7" endFrame="7"/>
+				</Direction>
+				<Direction vector="-1,-1,0">
+					<Animation startFrame="15" endFrame="15"/>
+				</Direction>
+				<Direction vector="0,-1,0">
+					<Animation startFrame="23" endFrame="23"/>
+				</Direction>
+				<Direction vector="1,-1,0">
+					<Animation startFrame="31" endFrame="31"/>
+				</Direction>
+				<Direction vector="1,0,0">
+					<Animation startFrame="39" endFrame="39"/>
+				</Direction>
+				<Direction vector="1,1,0">
+					<Animation startFrame="47" endFrame="47"/>
+				</Direction>
+				<Direction vector="0,1,0">
+					<Animation startFrame="55" endFrame="55"/>
+				</Direction>
+				<Direction vector="-1,1,0">
+					<Animation startFrame="63" endFrame="63"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<Direction vector="1,0,0">
+					<Animation startFrame="64" endFrame="69"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Sounds>
+			<Sound sound="Hurt" name="Data/Audio/DemonHurt.wav"/>
+			<Sound sound="Death" name="Data/Audio/DemonDeath.wav"/>
+		</Sounds>
+		<Inventory>
+			<Weapon name="DemonMelee" />
+		</Inventory>
+
+	</ActorDefinition>
+	
+	
+	<!-- Baron -->
+	<ActorDefinition name="Baron" faction="Demon" health="260" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="1.2">		
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="2.0f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="1.0"/>
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_s.png" cellCount="4,1">  	
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_se.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_e.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_ne.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_n.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_nw.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_w.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_sw.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_s.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_se.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_e.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_ne.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_n.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_nw.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_w.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_sw.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+			</AnimationGroup>
+			
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Baron/Baron_attack_s.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_attack_se.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_attack_e.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_attack_ne.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Baron/Baron_attack_n.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_attack_nw.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_attack_w.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_attack_sw.png" cellCount="4,1">	
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+			</AnimationGroup>
+			
+			<AnimationGroup name="Hurt" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_s.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_se.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_e.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_ne.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_n.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_nw.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_w.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Baron/Baron_walk_sw.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Baron/Baron_death_s.png" cellCount="4,1">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- SpiderDemon -->
+	<ActorDefinition name="SpiderDemon" faction="Demon" health="180" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="1.6">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="2.0" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="1.0"/>
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_s.png" cellCount="12,1">	
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_se.png" cellCount="12,1">	
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_e.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_ne.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_n.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_nw.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_w.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_sw.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_s.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_se.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_e.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_ne.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_n.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_nw.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_w.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_sw.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once" scale="0.75">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_attack_s.png" cellCount="11,1">
+					<Animation startFrame="0" endFrame="10"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_attack_se.png" cellCount="11,1">
+					<Animation startFrame="0" endFrame="10"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_attack_e.png" cellCount="11,1">
+					<Animation startFrame="0" endFrame="10"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_attack_ne.png" cellCount="11,1">
+					<Animation startFrame="0" endFrame="10"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_attack_n.png" cellCount="11,1">
+					<Animation startFrame="0" endFrame="10"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_attack_nw.png" cellCount="11,1">
+					<Animation startFrame="0" endFrame="10"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_attack_w.png" cellCount="11,1">
+					<Animation startFrame="0" endFrame="10"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_attack_sw.png" cellCount="11,1">
+					<Animation startFrame="0" endFrame="10"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_s.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_se.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_e.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_ne.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_n.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_nw.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_w.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_walk_sw.png" cellCount="12,1">
+					<Animation startFrame="0" endFrame="11"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/SpiderDemon/SpiderDemon_death.png" cellCount="17,1">
+					<Animation startFrame="0" endFrame="16"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- Salamander -->
+	<ActorDefinition name="Salamander" faction="Demon" health="190" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="1.8">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="2.0f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="4.5"	/>
+		<Visuals size="2.4,1.2" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop" scale="0.8">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_s.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_se.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_e.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_ne.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_n.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_nw.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_w.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_sw.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop" scale="0.8">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_s.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_se.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_e.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_ne.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_n.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_nw.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_w.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_sw.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once" scale="1.0">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_attack_s.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_attack_se.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_attack_e.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_attack_ne.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_attack_n.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_attack_nw.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_attack_w.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_attack_sw.png" cellCount="14,1">	
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+			</AnimationGroup>
+			
+			<AnimationGroup name="Hurt" secondsPerFrame="0.3" playbackMode="Once" scale="0.8">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_s.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_se.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_e.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_ne.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_n.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_nw.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_w.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_walk_sw.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Salamander/Salamander_death.png" cellCount="19,1">
+					<Animation startFrame="0" endFrame="18"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- FallenShaman -->
+	<ActorDefinition name="FallenShaman" faction="Demon" health="160" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="2.0">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="0.35f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="5.0"	/>
+		<Visuals size="1.4,1.6" pivot="0.5,0.1" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop" scale="0.75">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_s.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_se.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_e.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_ne.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_n.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_nw.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_w.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_sw.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop" scale="0.75">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_s.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_se.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_e.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_ne.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_n.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_nw.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_w.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_sw.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once" scale="0.75">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_attack_s.png" cellCount="17,1">
+					<Animation startFrame="0" endFrame="16"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_attack_se.png" cellCount="17,1">
+					<Animation startFrame="0" endFrame="16"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_attack_e.png" cellCount="17,1">
+					<Animation startFrame="0" endFrame="16"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_attack_ne.png" cellCount="17,1">
+					<Animation startFrame="0" endFrame="16"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_attack_n.png" cellCount="17,1">
+					<Animation startFrame="0" endFrame="16"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_attack_nw.png" cellCount="17,1">
+					<Animation startFrame="0" endFrame="16"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_attack_w.png" cellCount="17,1">
+					<Animation startFrame="0" endFrame="16"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_attack_sw.png" cellCount="17,1">
+					<Animation startFrame="0" endFrame="16"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.25" playbackMode="Once" scale="0.75">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_s.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_se.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_e.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_ne.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_n.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_nw.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_w.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_walk_sw.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once" scale="0.75">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/FallenShaman/FallenShaman_death.png" cellCount="21,1">
+					<Animation startFrame="0" endFrame="20"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="PlasmaRifle" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- Ghost -->
+	<ActorDefinition name="Ghost" faction="Demon" health="150" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="2.2">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="0.35f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="5.0"	/>		
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_s.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_se.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_e.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_ne.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_n.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_nw.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_w.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_sw.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_s.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_se.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_e.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_ne.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_n.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_nw.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_w.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_sw.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_attack_s.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_attack_se.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_attack_e.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_attack_ne.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_attack_n.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_attack_nw.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_attack_w.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_attack_sw.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_s.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_se.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_e.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_ne.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_n.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_nw.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_w.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_walk_sw.png" cellCount="10,1">
+					<Animation startFrame="0" endFrame="9"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Ghost/Ghost_death.png" cellCount="21,1">
+					<Animation startFrame="0" endFrame="20"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="PlasmaRifle" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- HellBovine -->
+	<ActorDefinition name="HellBovine" faction="Demon" health="260" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="1.2">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="3.0f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="1.0"	/>
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_attack_s.png" cellCount="19,1">
+					<Animation startFrame="0" endFrame="18"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_attack_se.png" cellCount="19,1">
+					<Animation startFrame="0" endFrame="18"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_attack_e.png" cellCount="19,1">
+					<Animation startFrame="0" endFrame="18"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_attack_ne.png" cellCount="19,1">
+					<Animation startFrame="0" endFrame="18"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_attack_n.png" cellCount="19,1">
+					<Animation startFrame="0" endFrame="18"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_attack_nw.png" cellCount="19,1">
+					<Animation startFrame="0" endFrame="18"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_attack_w.png" cellCount="19,1">
+					<Animation startFrame="0" endFrame="18"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_attack_sw.png" cellCount="19,1">
+					<Animation startFrame="0" endFrame="18"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/HellBovine/HellBovine_death.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- Wolf -->
+	<ActorDefinition name="Wolf" faction="Demon" health="180" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="0.75">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="2.0" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="1.0"	/>
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop" scale="1.0">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop" scale="1.0">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once" scale="1.0">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_attack_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_attack_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_attack_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_attack_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_attack_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_attack_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_attack_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_attack_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.25" playbackMode="Once" scale="1.0">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once" scale="1.0">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Wolf/Wolf_death.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- HellKnight -->
+	<ActorDefinition name="HellKnight" faction="Demon" health="260" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="1.2">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="2.0" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="1.0" />
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_attack_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_attack_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_attack_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_attack_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_attack_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_attack_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_attack_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_attack_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/HellKnight/HellKnight_death_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- SkeletonSword -->
+	<ActorDefinition name="SkeletonSword" faction="Demon" health="220" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="1.0">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="1.f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="1.0"/>
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="WorldUpFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="1"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="1"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="1"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="1"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="1"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="1"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="1"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="1"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_attack_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_attack_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_attack_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_attack_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_attack_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_attack_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_attack_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_attack_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/SkeletonSword/SkeletonSword_death.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- Diablo -->
+	<ActorDefinition name="Diablo" faction="Demon" health="500" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="1.5">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="0.35f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="1.0"	/>
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_s.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_se.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_e.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_ne.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_n.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_nw.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_w.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_sw.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_s.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_se.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_e.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_ne.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_n.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_nw.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_w.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_sw.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_attack_s.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_attack_se.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_attack_e.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_attack_ne.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_attack_n.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_attack_nw.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_attack_w.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_attack_sw.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_s.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_se.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_e.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_ne.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_n.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_nw.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_w.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_walk_sw.png" cellCount="6,1">
+					<Animation startFrame="0" endFrame="5"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Diablo/Diablo_death.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- DarkMage -->
+	<ActorDefinition name="DarkMage" faction="Demon" health="140" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="2.0">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="0.35f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="5.5"	/>
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_s.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_se.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_e.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_ne.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_n.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_nw.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_w.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_sw.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_s.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_se.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_e.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_ne.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_n.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_nw.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_w.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_sw.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_attack_s.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_attack_se.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_attack_e.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_attack_ne.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_attack_n.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_attack_nw.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_attack_w.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_attack_sw.png" cellCount="14,1">
+					<Animation startFrame="0" endFrame="13"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_s.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_se.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_e.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_ne.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_n.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_nw.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_w.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_walk_sw.png" cellCount="18,1">
+					<Animation startFrame="0" endFrame="17"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/DarkMage/DarkMage_death.png" cellCount="19,1">
+					<Animation startFrame="0" endFrame="18"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="PlasmaRifle" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- Blunderbore -->
+	<ActorDefinition name="Blunderbore" faction="Demon" health="340" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="1.4">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="2.0f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f" />	
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="1.0"/>
+		<Visuals size="2.0,2.0" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop"  scale ="0.5">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop" scale ="0.5">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.25" playbackMode="Once" scale ="0.75">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_attack_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_attack_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_attack_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_attack_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_attack_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_attack_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_attack_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_attack_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.25" playbackMode="Once"  scale ="0.5">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Blunderbore/Blunderbore_death.png" cellCount="23,1">	
+					<Animation startFrame="0" endFrame="22"/>
+				</Direction>
+
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- NOC -->
+	<ActorDefinition name="Noc" faction="Demon" health="170" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="0.7">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="2.0" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="1.0"/>
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.15" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Noc/Noc_attack_s.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_attack_se.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_attack_e.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_attack_ne.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Noc/Noc_attack_n.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_attack_nw.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_attack_w.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_attack_sw.png" cellCount="16,1">
+					<Animation startFrame="0" endFrame="15"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.3" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Noc/Noc_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Noc/Noc_death.png" cellCount="20,1">	
+					<Animation startFrame="0" endFrame="19"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- Abominable -->
+	<ActorDefinition name="Abominable" faction="Demon" health="360" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="1.5">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="2.0" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="1.0"	/>	
+		<Visuals size="2.0,1.5" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop" scale="1.0">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop" scale="1.0">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.15" playbackMode="Once" scale="1.0">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_attack_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_attack_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_attack_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_attack_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_attack_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_attack_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_attack_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_attack_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.3" playbackMode="Once" scale="1.0">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once" scale="1.0">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Abominable/Abominable_death.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	<!-- Barbarian -->
+	<ActorDefinition name="Barbarian" faction="Demon" health="240" canBePossessed="true" corpseLifetime="1.0" visible="true" isChess="true" refireTime="0.9">
+		<Collision radius="0.35" height="0.85" collidesWithWorld="true" collidesWithActors="true"/>
+		<Physics simulated="true" walkSpeed="1.50f" runSpeed="5.0f" turnSpeed="180.0f" drag="9.0f"/>
+		<Camera eyeHeight="0.75f" cameraFOV="120.0f"/>
+		<AI aiEnabled="true" sightRadius="64.0" sightAngle="120.0" attackRange="1.0"	/>
+		<Visuals size="1.6,1.6" pivot="0.5,0.0" billboardType="FullFacing" renderLit="true" renderRounded="true" shader="Data/Shaders/Diffuse" >
+			<AnimationGroup name="Idle" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop" scale="0.5"> 
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Walk" scaleBySpeed="true" secondsPerFrame="0.25" playbackMode="Loop" scale="0.5">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Attack" secondsPerFrame="0.15" playbackMode="Once" scale="0.5">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_attack_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_attack_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_attack_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_attack_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_attack_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_attack_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_attack_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_attack_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Hurt" secondsPerFrame="0.3" playbackMode="Once" scale="0.5">
+				<!-- s -->
+				<Direction vector="-1,0,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_s.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- se -->
+				<Direction vector="-1,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_se.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- e -->
+				<Direction vector="0,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_e.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- ne -->
+				<Direction vector="1,-1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_ne.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- n -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_n.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- nw -->
+				<Direction vector="1,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_nw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- w -->
+				<Direction vector="0,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_w.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+				<!-- sw -->
+				<Direction vector="-1,1,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_walk_sw.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+			<AnimationGroup name="Death" secondsPerFrame="0.25" playbackMode="Once" scale="0.5">
+				<!-- s -->
+				<Direction vector="1,0,0" spriteSheet="Data/Images/Chess/Barbarian/Barbarian_death.png" cellCount="8,1">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+		<Inventory>
+			<Weapon name="Melee" />
+		</Inventory>
+	</ActorDefinition>
+	
+	
+	
+	
+	<!-- BulletHit -->
+	<ActorDefinition name="BulletHit" canBePossessed="false" corpseLifetime="0.4" visible="true" dieOnSpawn="true" >
+		<Visuals size="0.2,0.2" pivot="0.5,0.5" billboardType="WorldUpOpposing" renderLit="true" renderRounded="false" shader="Data/Shaders/Diffuse" spriteSheet="Data/Images/Projectile_PistolHit.png" cellCount="4,1">
+			<AnimationGroup name="Death" secondsPerFrame="0.1" playbackMode="Once">
+				<Direction vector="1,0,0">
+					<Animation startFrame="0" endFrame="3"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+	</ActorDefinition>
+	<!-- BloodHit -->
+	<ActorDefinition name="BloodSplatter" canBePossessed="false" corpseLifetime="0.3" visible="true" dieOnSpawn="true">
+		<Visuals size="0.45,0.45" pivot="0.5,0.5" billboardType="WorldUpOpposing" renderLit="true" renderRounded="false" shader="Data/Shaders/Diffuse" spriteSheet="Data/Images/Projectile_BloodSplatter.png" cellCount="3,1">
+			<AnimationGroup name="Death" secondsPerFrame="0.1" playbackMode="Once">
+				<Direction vector="1,0,0">
+					<Animation startFrame="0" endFrame="2"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+	</ActorDefinition>
+	<!-- Coin -->
+	<ActorDefinition name="Coin" canBePossessed="false" visible="true" >
+		<Visuals size="0.5,0.5" pivot="0.5,0.0" billboardType="WorldUpOpposing" renderLit="true" renderRounded="false" shader="Data/Shaders/Diffuse" spriteSheet="Data/Images/Coin.png" cellCount="8,1">
+			<AnimationGroup name="Idle" secondsPerFrame="0.25" playbackMode="Loop">
+				<Direction vector="1,0,0">
+					<Animation startFrame="0" endFrame="7"/>
+				</Direction>
+			</AnimationGroup>
+		</Visuals>
+	</ActorDefinition>
+</Definitions>
+

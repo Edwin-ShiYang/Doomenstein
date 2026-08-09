@@ -1,0 +1,272 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Framework">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Gameplay">
+      <UniqueIdentifier>{35c65b05-3893-4fd7-a418-1fa1664e4c45}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\Game">
+      <UniqueIdentifier>{048fc76c-bff9-4b7c-bc1f-2246d0e8a3b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Framework\Main_Windows">
+      <UniqueIdentifier>{7f595e6b-72e8-4f3c-8930-3710262108c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\Map">
+      <UniqueIdentifier>{91b15a54-f517-4e71-98ea-737842657f5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\MapDefinition">
+      <UniqueIdentifier>{c3d47c01-6c83-4463-8f16-a686875ff8d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\Tile">
+      <UniqueIdentifier>{b6019bab-4792-4c4a-a6ef-a6edb3323199}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\TileDefinition">
+      <UniqueIdentifier>{c15a9686-3553-40a7-9842-a007abc1691f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\Data">
+      <UniqueIdentifier>{4826c59f-97bf-48bf-a368-b1a18d0d528b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\Data\Definitions">
+      <UniqueIdentifier>{e604bf6e-35aa-4432-b8de-66c459686e2b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\GameCommon">
+      <UniqueIdentifier>{8fa8ee1c-f031-4fb3-92d7-3a74343c6e5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\Actor">
+      <UniqueIdentifier>{b7621c20-1be7-4f41-a758-cf88c9665690}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Framework\Main_Windows\App">
+      <UniqueIdentifier>{92168d87-20cc-4986-a62c-493d99d675a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\ActorHandle">
+      <UniqueIdentifier>{ebc910cb-4614-4016-a08a-639e72e8af53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\SpawnInfo">
+      <UniqueIdentifier>{bb8c5951-95db-4495-ab4a-4efbd2f03fc4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\ActorDefinition">
+      <UniqueIdentifier>{3b51a1c4-b18f-4266-9ab8-3723584c04d8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\SpriteAnimationGroupDefinition">
+      <UniqueIdentifier>{8db39302-f298-47ca-896a-24fc9372df75}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\WeaponDefinition">
+      <UniqueIdentifier>{ba02d58c-4d8f-4a03-ba95-6b3eb7f53c80}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\Weapon">
+      <UniqueIdentifier>{6666960c-ca19-4747-ba97-5b7b1eca0766}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\Controller">
+      <UniqueIdentifier>{67a2b740-a0f6-4c7f-af87-6e5ca47db0b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\AIController">
+      <UniqueIdentifier>{50f77b03-f5ff-4ee6-8d90-2b8881a0cc30}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\PlayerController">
+      <UniqueIdentifier>{0b09c981-0b46-4151-a9d7-9cb3e96bbe39}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\UI">
+      <UniqueIdentifier>{099cb8bd-2552-4f2e-acc8-2699787b1bad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\AnimationComponent">
+      <UniqueIdentifier>{a5b09e3f-8fe8-4b04-9fa6-76c04c32993a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\AutoChess">
+      <UniqueIdentifier>{64e8eca9-0c33-4215-80c7-9d2d03c94b57}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\AutoChess\CardDefinition">
+      <UniqueIdentifier>{e93b81eb-5f5a-4ecb-a584-a7d0ca2612c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\AutoChess\Card">
+      <UniqueIdentifier>{b68c84e4-60e7-4f31-a8d2-1682e6c66672}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\Gold">
+      <UniqueIdentifier>{a74a3f64-c911-4b56-bf56-adb7f2532373}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gameplay\Gold\MapProp">
+      <UniqueIdentifier>{d9ec373a-6f12-429a-9a02-58f0f2f015fd}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="App.cpp">
+      <Filter>Framework\Main_Windows\App</Filter>
+    </ClCompile>
+    <ClCompile Include="Game.cpp">
+      <Filter>Gameplay\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerController.cpp">
+      <Filter>Gameplay\PlayerController</Filter>
+    </ClCompile>
+    <ClCompile Include="Main_Windows.cpp">
+      <Filter>Framework\Main_Windows</Filter>
+    </ClCompile>
+    <ClCompile Include="Map.cpp">
+      <Filter>Gameplay\Map</Filter>
+    </ClCompile>
+    <ClCompile Include="MapDefinition.cpp">
+      <Filter>Gameplay\MapDefinition</Filter>
+    </ClCompile>
+    <ClCompile Include="TileDefinition.cpp">
+      <Filter>Gameplay\TileDefinition</Filter>
+    </ClCompile>
+    <ClCompile Include="Tile.cpp">
+      <Filter>Gameplay\Tile</Filter>
+    </ClCompile>
+    <ClCompile Include="GameCommon.cpp">
+      <Filter>Gameplay\GameCommon</Filter>
+    </ClCompile>
+    <ClCompile Include="Actor.cpp">
+      <Filter>Gameplay\Actor</Filter>
+    </ClCompile>
+    <ClCompile Include="ActorHandle.cpp">
+      <Filter>Gameplay\ActorHandle</Filter>
+    </ClCompile>
+    <ClCompile Include="SpawnInfo.cpp">
+      <Filter>Gameplay\SpawnInfo</Filter>
+    </ClCompile>
+    <ClCompile Include="ActorDefinition.cpp">
+      <Filter>Gameplay\ActorDefinition</Filter>
+    </ClCompile>
+    <ClCompile Include="SpriteAnimationGroupDefinition.cpp">
+      <Filter>Gameplay\SpriteAnimationGroupDefinition</Filter>
+    </ClCompile>
+    <ClCompile Include="WeaponDefinition.cpp">
+      <Filter>Gameplay\WeaponDefinition</Filter>
+    </ClCompile>
+    <ClCompile Include="Weapon.cpp">
+      <Filter>Gameplay\Weapon</Filter>
+    </ClCompile>
+    <ClCompile Include="Controller.cpp">
+      <Filter>Gameplay\Controller</Filter>
+    </ClCompile>
+    <ClCompile Include="AIController.cpp">
+      <Filter>Gameplay\AIController</Filter>
+    </ClCompile>
+    <ClCompile Include="TextBlock.cpp">
+      <Filter>Gameplay\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="AnimationComponent.cpp">
+      <Filter>Gameplay\AnimationComponent</Filter>
+    </ClCompile>
+    <ClCompile Include="ImageButton.cpp">
+      <Filter>Gameplay\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="CardDefinition.cpp">
+      <Filter>Gameplay\AutoChess\CardDefinition</Filter>
+    </ClCompile>
+    <ClCompile Include="Card.cpp">
+      <Filter>Gameplay\AutoChess\Card</Filter>
+    </ClCompile>
+    <ClCompile Include="MapProp.cpp">
+      <Filter>Gameplay\Gold\MapProp</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="App.hpp">
+      <Filter>Framework\Main_Windows\App</Filter>
+    </ClInclude>
+    <ClInclude Include="Game.hpp">
+      <Filter>Gameplay\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerController.hpp">
+      <Filter>Gameplay\PlayerController</Filter>
+    </ClInclude>
+    <ClInclude Include="Map.hpp">
+      <Filter>Gameplay\Map</Filter>
+    </ClInclude>
+    <ClInclude Include="MapDefinition.hpp">
+      <Filter>Gameplay\MapDefinition</Filter>
+    </ClInclude>
+    <ClInclude Include="TileDefinition.hpp">
+      <Filter>Gameplay\TileDefinition</Filter>
+    </ClInclude>
+    <ClInclude Include="Tile.hpp">
+      <Filter>Gameplay\Tile</Filter>
+    </ClInclude>
+    <ClInclude Include="EngineBuildPreferences.hpp">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="GameCommon.hpp">
+      <Filter>Gameplay\GameCommon</Filter>
+    </ClInclude>
+    <ClInclude Include="Actor.hpp">
+      <Filter>Gameplay\Actor</Filter>
+    </ClInclude>
+    <ClInclude Include="ActorHandle.hpp">
+      <Filter>Gameplay\ActorHandle</Filter>
+    </ClInclude>
+    <ClInclude Include="SpawnInfo.hpp">
+      <Filter>Gameplay\SpawnInfo</Filter>
+    </ClInclude>
+    <ClInclude Include="ActorDefinition.hpp">
+      <Filter>Gameplay\ActorDefinition</Filter>
+    </ClInclude>
+    <ClInclude Include="SpriteAnimationGroupDefinition.hpp">
+      <Filter>Gameplay\SpriteAnimationGroupDefinition</Filter>
+    </ClInclude>
+    <ClInclude Include="WeaponDefinition.hpp">
+      <Filter>Gameplay\WeaponDefinition</Filter>
+    </ClInclude>
+    <ClInclude Include="Weapon.hpp">
+      <Filter>Gameplay\Weapon</Filter>
+    </ClInclude>
+    <ClInclude Include="Controller.hpp">
+      <Filter>Gameplay\Controller</Filter>
+    </ClInclude>
+    <ClInclude Include="AIController.hpp">
+      <Filter>Gameplay\AIController</Filter>
+    </ClInclude>
+    <ClInclude Include="TextBlock.hpp">
+      <Filter>Gameplay\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="AnimationComponent.hpp">
+      <Filter>Gameplay\AnimationComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="ImageButton.hpp">
+      <Filter>Gameplay\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="CardDefinition.hpp">
+      <Filter>Gameplay\AutoChess\CardDefinition</Filter>
+    </ClInclude>
+    <ClInclude Include="Card.hpp">
+      <Filter>Gameplay\AutoChess\Card</Filter>
+    </ClInclude>
+    <ClInclude Include="Chessboard .hpp">
+      <Filter>Gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="MapProp.hpp">
+      <Filter>Gameplay\Gold\MapProp</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Xml Include="..\..\Run\Data\GameConfig.xml">
+      <Filter>Gameplay\Data</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Definitions\MapDefinitions.xml">
+      <Filter>Gameplay\Data\Definitions</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Definitions\TileDefinitions.xml">
+      <Filter>Gameplay\Data\Definitions</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Definitions\ActorDefinitions.xml">
+      <Filter>Gameplay\Data\Definitions</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Definitions\WeaponDefinitions.xml">
+      <Filter>Gameplay\Data\Definitions</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Definitions\ProjectileActorDefinitions.xml">
+      <Filter>Gameplay\Data\Definitions</Filter>
+    </Xml>
+    <Xml Include="..\..\Run\Data\Definitions\CardDefinitions.xml">
+      <Filter>Gameplay\Data\Definitions</Filter>
+    </Xml>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\Run\Data\Shaders\Diffuse.hlsl">
+      <Filter>Gameplay\Data</Filter>
+    </None>
+  </ItemGroup>
+</Project>
